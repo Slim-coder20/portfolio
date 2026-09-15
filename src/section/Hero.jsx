@@ -34,6 +34,20 @@ const DEFAULT_CONTENT = {
   ],
 };
 
+const HERO_DOTS = Array.from({ length: 30 }, (_, i) => {
+  const frac = (seed) => {
+    const n = Math.sin(seed) * 10000;
+    return n - Math.floor(n);
+  };
+  return {
+    id: i,
+    left: frac(i * 12.9898 + 78.233) * 100,
+    top: frac(i * 93.9898 + 12.233) * 100,
+    duration: 15 + frac(i * 45.123 + 3.14) * 20,
+    delay: frac(i * 7.1 + 1.7) * 5,
+  };
+});
+
 export const Hero = () => {
   const content = useSectionContent("hero", DEFAULT_CONTENT);
 
@@ -57,18 +71,16 @@ export const Hero = () => {
 
       {/* Green Dots */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
+        {HERO_DOTS.map((dot) => (
           <div
-            key={`dot-${i}`}
+            key={dot.id}
             className="absolute w-1.5 h-1.5 rounded-full opacity-60"
             style={{
               backgroundColor: "#20B2A6",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `slow-drift ${
-                15 + Math.random() * 20
-              }s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 5}s`,
+              left: `${dot.left}%`,
+              top: `${dot.top}%`,
+              animation: `slow-drift ${dot.duration}s ease-in-out infinite`,
+              animationDelay: `${dot.delay}s`,
             }}
           />
         ))}
