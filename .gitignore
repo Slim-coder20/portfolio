@@ -28,3 +28,6 @@ dist-ssr
 
 # Dossier technique de l'outillage (ex. worktrees) — jamais du code du projet
 .claude/
+
+# Sauvegardes de la base (données personnelles)
+backups/
