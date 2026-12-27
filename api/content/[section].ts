@@ -18,7 +18,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     if (req.method === "GET") {
       const doc = await collection.findOne({ _id: section });
-      res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate");
+      res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=60");
       if (!doc) {
         res.status(200).json(null);
         return;

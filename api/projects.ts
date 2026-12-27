@@ -25,7 +25,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
     if (req.method === "GET") {
       const projects = await collection.find({}).sort({ order: 1 }).toArray();
-      res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate");
+      res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=60");
       res.status(200).json(projects.map(serialize));
       return;
     }
