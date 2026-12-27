@@ -23,12 +23,12 @@ export const Diplome = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header  */}
         <div className="max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+          <span className="text-primary text-sm font-medium tracking-wider uppercase animate-fade-in">
             {content.badge}
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
             {content.headingLine1}{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="text-primary">
               {content.headingHighlight}
             </span>
           </h2>
@@ -38,7 +38,7 @@ export const Diplome = () => {
         </div>
         {/* Timeline */}
         <div className="relative">
-          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-linear-to-b from-primary/70 via-primary to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
+          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-linear-to-b from-primary/70 via-primary to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(255,122,89,0.8)]" />
 
           {/* Diplome items */}
           <div className="space-y-12">
@@ -49,7 +49,7 @@ export const Diplome = () => {
               >
                 {/* Timeline dot */}
                 <div className="relative md:col-start-1 md:justify-self-end">
-                  <span className="absolute left-px md:left-auto md:right-[-6px] top-3 w-3 h-3 rounded-full bg-primary shadow-[0_0_14px_rgba(32,178,166,0.85)]" />
+                  <span className="absolute left-px md:left-auto md:right-[-6px] top-3 w-3 h-3 rounded-full bg-primary shadow-[0_0_14px_rgba(255,122,89,0.85)]" />
                 </div>
 
                 {/* Content */}

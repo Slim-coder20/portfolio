@@ -9,7 +9,6 @@ export const HERO = {
 };
 
 export interface Service {
-  icon: "AppWindow" | "Bot" | "Workflow";
   name: string;
   title: string;
   text: string;
@@ -20,7 +19,6 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    icon: "AppWindow",
     name: "Sites et applications SaaS",
     title: "De votre idée à une application en ligne",
     text: "Site vitrine, espace d'administration ou application par abonnement : je conçois une solution adaptée à votre activité.",
@@ -31,7 +29,6 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    icon: "Bot",
     name: "Intégration IA",
     title: "Un assistant qui connaît votre activité",
     text: "J'intègre à votre site ou à vos outils un assistant qui répond à partir de vos propres contenus.",
@@ -46,7 +43,6 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    icon: "Workflow",
     name: "Automatisation",
     title: "Moins de tâches répétitives",
     text: "Je relie vos outils pour automatiser les actions que vous refaites chaque semaine, avec votre validation quand c'est nécessaire.",

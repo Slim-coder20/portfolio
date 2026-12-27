@@ -1,25 +1,29 @@
 @import "tailwindcss";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/800.css";
 
 @theme {
-  --color-background:#0f1418;
-  --color-foreground: #f0f2f5;
-  --color-card: #141a1f;
+  --color-background: #1c1220;
+  --color-foreground: #fff4ee;
+  --color-card: #251829;
 
-  --color-primary: #20b2a6;
-  --color-primary-foreground: #ffffff;
+  --color-primary: #ff7a59;
+  --color-primary-foreground: #1c1220;
 
-  --color-secondary: #1f2830;
-  --color-secondary-foreground: #20b2a6;
+  --color-secondary: #33213a;
+  --color-secondary-foreground: #fff4ee;
 
-  --color-muted: #252e37;
-  --color-muted-foreground: #7a8491;
+  --color-muted: #3d2a45;
+  --color-muted-foreground: #c9b5c4;
 
-  --color-border: #242b32;
+  --color-border: #4a3452;
 
   --radius: 0.75rem;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
 
-  --color-highlight: #f5a623;
-  --color-surface: #1a2329;
+  --color-highlight: #ffb08f;
+  --color-surface: #33213a;
 }
 
 @layer base {
@@ -34,11 +38,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Inter", sans-serif;
-  }
-
-  .font-serif {
-    font-family: "Playfair Display", serif;
+    font-family: var(--font-sans);
   }
 }
 
@@ -170,9 +170,9 @@
   }
 
   .animated-border:hover {
-    background-color: color-mix(in srgb, #26c4b8 15%, transparent);
+    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
     backdrop-filter: blur(16px);
-    box-shadow: 0 0 20px color-mix(in srgb, #26c4b8 20%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent);
   }
 
   .timeline-glow {

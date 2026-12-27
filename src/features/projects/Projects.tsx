@@ -35,12 +35,12 @@ export const Projects = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className=" text-center mx-auto max-w-3xl mb-16  ">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+          <span className="text-primary text-sm font-medium tracking-wider uppercase animate-fade-in">
             Mes projets
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-200 text-secondary-foreground">
             Créer des solutions qui
-            <span className="text-white font-serif italic font-normal">
+            <span className="text-primary">
               {" "}
               font la différence.
             </span>
@@ -82,7 +82,7 @@ export const Projects = () => {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-card via-card/50 to-transparent opacity-60">
                   {/* Overlay Links */}
-                  <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute inset-0 flex items-center justify-center gap-4 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity duration-300">
                     <a
                       href={project.link}
                       target="_blank"
