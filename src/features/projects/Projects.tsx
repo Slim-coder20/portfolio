@@ -70,12 +70,12 @@ export const Projects = () => {
               style={{ animationDelay: `${(idx + 1) * 100}ms` }}
             >
               {/* Image */}
-              <div className="relative overflow-hidden aspect-video">
+              <div className="relative overflow-hidden aspect-2/1">
                 {project.image ? (
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center p-6 bg-surface text-2xl font-semibold text-primary text-center">
@@ -106,7 +106,7 @@ export const Projects = () => {
                   </div>
                 </div>
               </div>
-              {/* Content — en dehors du bloc aspect-video pour éviter overflow-hidden + ratio qui masquent le texte */}
+              {/* Content — en dehors du bloc image pour que overflow-hidden et le ratio ne masquent pas le texte */}
               <div className="p-6 space-y-4">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
