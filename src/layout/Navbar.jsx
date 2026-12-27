@@ -5,25 +5,10 @@ import { Menu, X } from "lucide-react";
 import "../index.css";
 
 const navLinks = [
-  {
-    href: "#about",
-    label: "A propos",
-  },
-
-  {
-    href: "#projects",
-    label: "Projets",
-  },
-
-  {
-    href: "#diplome",
-    label: "Diplômes",
-  },
-
-  {
-    href: "#contact",
-    label: "Contact",
-  },
+  { href: "#services", label: "Services" },
+  { href: "#projects", label: "Réalisations" },
+  { href: "#about", label: "À propos" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export const Navbar = () => {
@@ -52,7 +37,7 @@ export const Navbar = () => {
           href="#"
           className="text-xl font-bold tracking-tight hover:text-primary"
         >
-          SM<span>.DEV</span>
+          SLIM<span>.DEV</span>
         </a>
         {/* Nav desktop */}
         <div className="hidden md:flex items-center gap-1 ">
@@ -71,13 +56,15 @@ export const Navbar = () => {
         {/* CTA Button */}
         <div className="hidden md:block">
           <Button size="sm" onClick={() => scrollToSection("contact")}>
-            Contacter Moi
+            Parler de votre projet
           </Button>
         </div>
         {/*   Mobile menu Button */}
         <button
           className="md:hidden p-2 text-foreground cursor-pointer"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -102,7 +89,7 @@ export const Navbar = () => {
                 scrollToSection("contact");
               }}
             >
-              Contacter Moi
+              Parler de votre projet
             </Button>
           </div>
         </div>

@@ -7,9 +7,9 @@ const socialLinks = [
 ];
 
 const footerLinks = [
-  { href: "#about", label: "A propos" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Diplômes" },
+  { href: "#services", label: "Services" },
+  { href: "#projects", label: "Réalisations" },
+  { href: "#about", label: "À propos" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -23,7 +23,7 @@ export const Footer = () => {
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
             <a href="#" className="text-xl font-bold tracking-tight">
-              SM<span className="text-primary">.DEV</span>
+              SLIM<span className="text-primary">.DEV</span>
             </a>
             <p className="text-sm text-muted-foreground mt-2">
               © {currentYear} Slim Abida. Tous droits réservés.

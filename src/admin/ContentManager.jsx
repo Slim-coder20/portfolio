@@ -1,18 +1,16 @@
 import { useState } from "react";
-import { HeroForm } from "./content/HeroForm";
 import { AboutForm } from "./content/AboutForm";
 import { DiplomeForm } from "./content/DiplomeForm";
 import { ContactForm } from "./content/ContactForm";
 
 const SECTIONS = [
-  { key: "hero", label: "Hero", Form: HeroForm },
   { key: "about", label: "À propos", Form: AboutForm },
   { key: "diplome", label: "Diplômes", Form: DiplomeForm },
   { key: "contact", label: "Contact", Form: ContactForm },
 ];
 
 export const ContentManager = () => {
-  const [active, setActive] = useState("hero");
+  const [active, setActive] = useState("about");
   const ActiveForm = SECTIONS.find((s) => s.key === active)?.Form;
 
   return (
