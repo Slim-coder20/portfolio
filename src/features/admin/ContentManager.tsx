@@ -1,0 +1,34 @@
+import { useState } from "react";
+import { AboutForm } from "./content/AboutForm";
+import { ContactForm } from "./content/ContactForm";
+
+const SECTIONS = [
+  { key: "about", label: "À propos", Form: AboutForm },
+  { key: "contact", label: "Contact", Form: ContactForm },
+];
+
+export const ContentManager = () => {
+  const [active, setActive] = useState("about");
+  const ActiveForm = SECTIONS.find((s) => s.key === active)?.Form;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap gap-2">
+        {SECTIONS.map((s) => (
+          <button
+            key={s.key}
+            onClick={() => setActive(s.key)}
+            className={`px-4 py-2 rounded-full text-sm transition-all ${
+              active === s.key
+                ? "bg-primary text-primary-foreground"
+                : "bg-surface text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+      {ActiveForm && <ActiveForm />}
+    </div>
+  );
+};
