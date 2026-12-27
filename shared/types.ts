@@ -37,25 +37,13 @@ export interface AboutContent {
   highlights: Highlight[];
 }
 
-export interface Experience {
-  period: string;
-  school: string;
-  diplome: string;
-}
-
-export interface DiplomeContent extends SectionHeading {
-  experiences: Experience[];
-}
-
 export interface ContactContent extends SectionHeading {
   email: string;
   phone: string;
-  address: string;
 }
 
 export interface SectionContents {
   about: AboutContent;
-  diplome: DiplomeContent;
   contact: ContactContent;
 }
 

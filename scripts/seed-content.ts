@@ -1,5 +1,5 @@
 // Migration ponctuelle : insère le contenu texte des sections (Hero, About,
-// Diplome, Contact) dans MongoDB, à partir des valeurs actuellement en dur.
+// Contact) dans MongoDB, à partir des valeurs actuellement en dur.
 // Usage : node --env-file=.env scripts/seed-content.ts
 import { MongoClient } from "mongodb";
 
@@ -72,18 +72,6 @@ const sections = {
       },
     ],
   },
-  diplome: {
-    badge: "Diplômes",
-    headingLine1: "Mon parcours",
-    headingHighlight: "Scolaire",
-    paragraph:
-      "Diplômé de chez Studi, j'ai consolidé mon expertise technique à travers une formation rigoureuse axée sur les réalités du marché. Ce cursus m'a permis de maîtriser l'intégralité du cycle de développement, de la conception d'architectures Full-Stack à l'optimisation de l'expérience utilisateur.",
-    experiences: [
-      { period: "2024 - 2025", school: "Studi", diplome: "RNCP Bac+2 DWWM" },
-      { period: "2022 - 2024", school: "CRR Amiens", diplome: "DEM Musique actuel" },
-      { period: "2002 - 2004", school: "Institut Pascal", diplome: "BTP PAO" },
-    ],
-  },
   contact: {
     badge: "Me contacter",
     headingLine1: "Bâtissons ensemble",
@@ -92,7 +80,6 @@ const sections = {
       "Un projet en vue ? Je suis à votre écoute. Contactez-moi pour échanger sur vos besoins et définir comment je peux vous accompagner.",
     email: "slimdev20@gmail.com",
     phone: "0607651050",
-    address: "30 rue Hippolyte Mulin 92120 Montrouge",
   },
 };
 

@@ -2,7 +2,7 @@ import type { ApiRequest, ApiResponse } from "../_lib/http.js";
 import { getDb } from "../_lib/mongodb.js";
 import { isAuthenticated } from "../_lib/auth.js";
 
-const VALID_SECTIONS = ["hero", "about", "diplome", "contact"];
+const VALID_SECTIONS = ["hero", "about", "contact"];
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const { section } = req.query;
@@ -23,7 +23,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         res.status(200).json(null);
         return;
       }
-      const { _id, ...rest } = doc;
+      const { _id, ...rest }: Record<string, unknown> = doc;
+      delete rest.address; // l'adresse postale n'est plus publiée
       res.status(200).json(rest);
       return;
     }

@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { AboutForm } from "./content/AboutForm";
-import { DiplomeForm } from "./content/DiplomeForm";
 import { ContactForm } from "./content/ContactForm";
 
 const SECTIONS = [
   { key: "about", label: "À propos", Form: AboutForm },
-  { key: "diplome", label: "Diplômes", Form: DiplomeForm },
   { key: "contact", label: "Contact", Form: ContactForm },
 ];
 

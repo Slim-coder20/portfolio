@@ -1,6 +1,6 @@
 import type { ContactContent } from "../../../shared/types";
 import { MessageForm } from "./MessageForm";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { useSectionContent } from "../../shared/api/useSectionContent";
 
 const DEFAULT_CONTENT: ContactContent = {
@@ -11,7 +11,6 @@ const DEFAULT_CONTENT: ContactContent = {
     "Un projet en vue ? Je suis à votre écoute. Contactez-moi pour échanger sur vos besoins et définir comment je peux vous accompagner.",
   email: "slimdev20@gmail.com",
   phone: "0607651050",
-  address: "30 rue Hippolyte Mulin 92120 Montrouge",
 };
 
 export const Contact = () => {
@@ -29,12 +28,6 @@ export const Contact = () => {
       label: "Téléphone",
       value: content.phone,
       href: `tel:+33${content.phone.replace(/^0/, "")}`,
-    },
-    {
-      icon: MapPin,
-      label: "Adresse",
-      value: content.address,
-      href: "#",
     },
   ];
 
