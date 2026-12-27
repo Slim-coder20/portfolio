@@ -72,7 +72,7 @@ Notes :
 
 ## Configuration MongoDB (projets)
 
-La section `Projects` charge ses données via la fonction serverless `api/projects.js`, qui lit la collection `projects` d'une base MongoDB. Variable à ajouter dans `.env` :
+La section `Projects` charge ses données via la fonction serverless `api/projects.ts`, qui lit la collection `projects` d'une base MongoDB. Variable à ajouter dans `.env` :
 
 ```bash
 MONGO_URI=mongodb+srv://...
@@ -84,7 +84,7 @@ Notes :
 - Pour peupler/réinitialiser la collection à partir des données de départ :
 
 ```bash
-node --env-file=.env scripts/seed.mjs
+node --env-file=.env scripts/seed.ts
 ```
 
 - En local, `vite dev` seul ne sert pas les fonctions `api/`. Utiliser `vercel dev` (CLI Vercel) pour tester `/api/projects` en conditions réelles, ou se fier au déploiement (preview/production) sur Vercel.
@@ -109,7 +109,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 - Générer `ADMIN_PASSWORD_HASH` à partir du mot de passe de ton choix (jamais stocké en clair) :
 
 ```bash
-node scripts/hash-password.mjs "TonMotDePasse"
+node scripts/hash-password.ts "TonMotDePasse"
 ```
 
 - Ajouter les deux variables dans Vercel → Project Settings → Environment Variables (Production **et** Preview si besoin) avant de déployer.
@@ -141,49 +141,21 @@ Depuis `/admin` → onglet **Contenu du site**, on peut éditer les textes de ch
 - Pour peupler la base la première fois (ou la réinitialiser aux valeurs d'origine) :
 
 ```bash
-node --env-file=.env scripts/seed-content.mjs
+node --env-file=.env scripts/seed-content.ts
 ```
 
-## Structure (aperçu)
+## Structure
 
-- `src/App.jsx` : point d’entrée de l’app
-- `src/layout/` : layout (ex. `Navbar`, `Footer`)
-- `src/section/` : sections (Hero, About, Contact, etc.)
-- `src/components/` : composants réutilisables
-- `api/` : fonctions serverless Vercel (ex. `api/projects.js`)
-- `scripts/` : scripts ponctuels (ex. `scripts/seed.mjs`)
+Le projet est en TypeScript et organisé par fonctionnalités.
 
-## Plan d’architecture
+- `src/features/` : `home`, `projects`, `about`, `contact`, `admin`
+- `src/shared/` : composants, mise en page et appels à l'API
+- `src/pages/` : assemblage des pages
+- `shared/types.ts` : types communs à l'interface et à l'API
+- `api/` : fonctions serverless Vercel
+- `scripts/` : scripts ponctuels (Node 22.18 ou plus récent)
 
-### Vue d’ensemble (flux)
-
-- **Entrée** : `index.html` → `src/main.jsx` → `src/App.jsx`
-- **Composition** : `App` assemble le layout (`src/layout/`) et les sections (`src/section/`)
-- **UI réutilisable** : composants transverses dans `src/components/`
-- **Contact** : `src/section/Contact.jsx` envoie les emails via EmailJS et lit les variables `VITE_EMAILJS_*`
-- **Projets** : `src/section/Projects.jsx` récupère les données via `fetch("/api/projects")`, servi par la fonction serverless `api/projects.js` qui lit MongoDB (`MONGO_URI`)
-
-### Arborescence (simplifiée)
-
-```text
-.
-├── index.html
-├── package.json
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── assets/
-    ├── components/
-    │   ├── Button.jsx
-    │   └── AnimatedBorderButton.jsx
-    ├── layout/
-    │   ├── Navbar.jsx
-    │   └── Footer.jsx
-    └── section/
-        ├── Hero.jsx
-        ├── About.jsx
-        └── Contact.jsx
-```
+Vérifier les types : `npm run typecheck` (lancé aussi par `npm run build`).
 
 ## Déploiement
 
