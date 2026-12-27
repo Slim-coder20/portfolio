@@ -46,12 +46,8 @@ export const Projects = () => {
             </span>
           </h2>
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            De la création de plateformes e-commerce avec paiement sécurisé
-            Stripe au développement d'applications SaaS multi-utilisateurs, je
-            conçois des solutions robustes et évolutives. Maîtrisant
-            l'écosystème MERN, Next.js et les architectures SQL/NoSQL, je
-            transforme des architectures complexes en expériences utilisateur
-            fluides, typées et performantes.
+            Des sites réalisés pour des clients, un assistant IA en ligne et le SaaS
+            que je développe en ce moment.
           </p>
         </div>
         {/* Projects Section en Grid*/}
@@ -75,28 +71,38 @@ export const Projects = () => {
             >
               {/* Image */}
               <div className="relative overflow-hidden aspect-video">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center p-6 bg-surface text-2xl font-semibold text-primary text-center">
+                    {project.title}
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-linear-to-t from-card via-card/50 to-transparent opacity-60">
                   {/* Overlay Links */}
                   <div className="absolute inset-0 flex items-center justify-center gap-4 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity duration-300">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all "
-                    >
-                      <ArrowUpRight className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all "
-                    >
-                      <Github className="w-5 h-5" />
-                    </a>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all "
+                      >
+                        <ArrowUpRight className="w-5 h-5" />
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all "
+                      >
+                        <Github className="w-5 h-5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -106,7 +112,7 @@ export const Projects = () => {
                   <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
-                  <ArrowUpRight className="w-5 h-5 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                  {project.link && <ArrowUpRight className="w-5 h-5 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />}
                 </div>
                 <p className="text-muted-foreground text-sm">
                   {project.description}

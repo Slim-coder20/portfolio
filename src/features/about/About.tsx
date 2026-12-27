@@ -5,40 +5,19 @@ import { useSectionContent } from "../../shared/api/useSectionContent";
 const ICONS = { Code2, Rocket, Users, Lightbulb };
 
 const DEFAULT_CONTENT: AboutContent = {
-  badge: "A propos",
-  headingLine1: "Construire l'avenir numérique,",
-  headingHighlight: "bâtir un composant après l'autre.",
+  badge: "À propos",
+  headingLine1: "Votre projet web,",
+  headingHighlight: "suivi par un seul interlocuteur.",
   paragraphs: [
-    "Slim Abida | Développeur Web & Web Mobile Passionné par l'art du numérique et de la précision, je suis un développeur Full-Stack diplômé de Studi, spécialisé dans la création d'applications modernes et performantes. Mon approche repose sur une conviction simple : bâtir l'avenir numérique, un composant à la fois.",
-    "Côté Frontend, j'exploite la puissance de React 19 combinée à l'agilité de Tailwind CSS pour concevoir des interfaces fluides, esthétiques et optimisées. Pour le Backend, je m'appuie sur la robustesse de Node.js, tout en maîtrisant la flexibilité de MongoDB et la rigueur de PostgreSQL.",
-    "Fort de plusieurs projets concrets à mon actif, je m'attache à écrire un code maintenable et évolutif, conçu pour durer. Je suis aujourd'hui disponible pour de nouvelles missions et prêt à collaborer étroitement avec vos équipes pour donner vie à vos idées les plus ambitieuses.",
+    "Je m'appelle Slim Abida, je suis développeur web indépendant à Montrouge. J'accompagne les indépendants, les associations, les entreprises et les startups, de la première idée à la mise en ligne.",
   ],
   quote:
-    "Ma mission est de créer des expériences numériques qui ne soient pas seulement fonctionnelles, mais réellement agréables — des produits que les utilisateurs adorent utiliser et que les développeurs prennent plaisir à maintenir.",
+    "Un bon outil est un outil que vous utilisez sans avoir besoin de moi au quotidien.",
   highlights: [
-    {
-      icon: "Code2",
-      title: "Code propre",
-      description: "Écrire un code maintenable et évolutif, conçu pour durer.",
-    },
-    {
-      icon: "Rocket",
-      title: "Performance",
-      description:
-        "Optimiser la performance pour offrir des expériences utilisateur ultra-rapides.",
-    },
-    {
-      icon: "Users",
-      title: "Collaboration",
-      description:
-        "Travailler en étroite collaboration avec les équipes pour donner vie aux idées.",
-    },
-    {
-      icon: "Lightbulb",
-      title: "Innovation",
-      description:
-        "Rester à la pointe des dernières technologies et des meilleures pratiques.",
-    },
+    { icon: "Users", title: "Interlocuteur unique", description: "Vous échangez directement avec la personne qui développe." },
+    { icon: "Lightbulb", title: "Langage clair", description: "Je vous explique les choix sans jargon." },
+    { icon: "Rocket", title: "Avancement par étapes", description: "Vous voyez le projet évoluer et donnez vos retours." },
+    { icon: "Code2", title: "Outil durable", description: "Un code propre, pensé pour évoluer avec votre activité." },
   ],
 };
 
