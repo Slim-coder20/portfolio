@@ -31,3 +31,5 @@ dist-ssr
 
 # Sauvegardes de la base (données personnelles)
 backups/
+.vercel
+.env*
